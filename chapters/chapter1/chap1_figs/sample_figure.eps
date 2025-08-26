@@ -1,0 +1,63 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%BoundingBox: 0 0 360 240
+%%Creator: Sample Figure Generator
+%%Title: Sample Figure for Hansen Template
+%%EndComments
+
+% Background
+1 1 1 setrgbcolor
+0 0 360 240 rectfill
+
+% Border
+0 0 0 setrgbcolor
+1 setlinewidth
+0 0 360 240 rectstroke
+
+% Title
+/Times-Roman findfont 14 scalefont setfont
+0 0 0 setrgbcolor
+180 210 moveto
+(Sample Figure for Hansen Chapter Style) stringwidth pop 2 div neg 0 rmoveto
+(Sample Figure for Hansen Chapter Style) show
+
+% Main content area
+0.9 0.9 0.9 setrgbcolor
+20 40 320 140 rectfill
+0 0 0 setrgbcolor
+1 setlinewidth
+20 40 320 140 rectstroke
+
+% Sample chart
+0.2 0.4 0.8 setrgbcolor
+2 setlinewidth
+newpath
+40 60 moveto
+80 120 lineto
+120 100 lineto
+160 140 lineto
+200 110 lineto
+240 130 lineto
+280 160 lineto
+320 150 lineto
+stroke
+
+% Data points
+0.8 0.2 0.2 setrgbcolor
+newpath
+40 60 3 0 360 arc fill
+80 120 3 0 360 arc fill
+120 100 3 0 360 arc fill
+160 140 3 0 360 arc fill
+200 110 3 0 360 arc fill
+240 130 3 0 360 arc fill
+280 160 3 0 360 arc fill
+320 150 3 0 360 arc fill
+
+% Legend
+/Times-Roman findfont 10 scalefont setfont
+0 0 0 setrgbcolor
+40 20 moveto
+(Figure demonstrates Hansen chapter style template capabilities) show
+
+showpage
+%%EOF

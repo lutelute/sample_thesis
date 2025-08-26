@@ -1,0 +1,163 @@
+% Sample Thesis Template with Hansen Chapter Style
+% Beautiful layout based on D_thesis_lute template
+% Hansen style features large, faded chapter numbers behind the chapter title
+
+\documentclass[a4paper,11pt,twoside]{jreport}
+
+% Basic packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{kpfonts}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{url}
+\usepackage{enumerate}
+\usepackage{subfigure}
+\usepackage{array}
+\usepackage{booktabs}
+
+% Packages for Hansen chapter style
+\usepackage{xcolor}
+\usepackage{calc}
+\usepackage{titlesec}
+
+% Nomenclature package
+\usepackage{nomencl}
+\makenomenclature
+
+% Adjust nomenclature line spacing (tighter) - must be after \begin{document}
+% \renewcommand{\nomitemsep}{-\parsep}
+% \setlength{\nomitemsep}{0.5ex}
+
+% Define chapter color (light gray)
+\definecolor{chaptercolor}{gray}{0.8}
+
+% Helper macros for Hansen style
+\newcommand\numlifter[1]{\raisebox{-2cm}[0pt][0pt]{\smash{#1}}}
+\newcommand\numindent{\kern37pt}
+
+% Hansen Chapter Style Implementation
+\titleformat{\chapter}[display]
+  {\normalfont}
+  {%
+    \raggedleft%
+    {%
+      \fontsize{4cm}{0cm}%
+      \bfseries%
+      \sffamily%
+      \color{chaptercolor}%
+      \numlifter{\thechapter}%
+      \numindent%
+    }%
+  }
+  {0pt}
+  {%
+    \raggedleft%
+    \huge%
+    \bfseries%
+  }
+
+\titlespacing*{\chapter}{0pt}{0.5\baselineskip}{3\baselineskip}
+
+% Page style
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Graphics path
+\graphicspath{{figures/}{chapters/chapter1/figures/}{chapters/chapter2/figures/}{chapters/conclusion/figures/}}
+
+% Document information
+\title{Sample Thesis Template\\
+       \large with Hansen Chapter Style}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+% Title page
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+
+% University logo
+\includegraphics[width=4cm]{chapters/chapter1/chap1_figs/logo_tri_red}\\[1cm]
+
+{\LARGE \textbf{Sample Thesis Template}}\\[0.5cm]
+{\Large with Hansen Chapter Style}\\[1.5cm]
+
+{\large A thesis submitted in partial fulfillment\\
+of the requirements for the degree of\\[0.5cm]
+\textbf{Master of Science}}\\[2cm]
+
+{\large by}\\[1cm]
+{\Large \textbf{Your Name}}\\[2cm]
+
+{\large Department of Your Field\\
+Your University\\[1cm]
+\today}
+
+\vfill
+\end{titlepage}
+
+% Table of contents
+\tableofcontents
+\newpage
+
+% List of figures
+\listoffigures
+\newpage
+
+% List of tables
+\listoftables
+\newpage
+
+% Nomenclature - adjust spacing
+\renewcommand{\nomitemsep}{0.5ex}
+\printnomenclature
+\newpage
+
+% Abstract
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This is a sample thesis template based on the D\_thesis\_lute layout with the beautiful Hansen chapter style. The Hansen style features large, faded chapter numbers positioned behind elegant chapter titles, creating a professional and visually appealing document structure.
+
+This template includes:
+\begin{itemize}
+\item Hansen chapter style with large background chapter numbers
+\item Chapter-based organization for figures, tables, and references
+\item Support for multiple figure formats (EPS, PNG, PDF)
+\item Subfigure capabilities
+\item Professional typography and spacing
+\item Automatic compilation support
+\end{itemize}
+
+\newpage
+
+% Main content
+\input{chapters/chapter1/chapter1}
+\input{chapters/chapter2/chapter2}
+\input{chapters/conclusion/conclusion}
+
+% Bibliography
+\bibliographystyle{plain}
+\bibliography{references}
+
+% Appendices
+\appendix
+\chapter{Additional Information}
+
+This appendix contains supplementary material and additional information relevant to the thesis.
+
+\section{Sample Appendix Section}
+
+Additional content can be placed here as needed.
+
+\end{document}
